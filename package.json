@@ -1,0 +1,45 @@
+{
+  "name": "x402-mcp-client-wallet",
+  "version": "1.0.0",
+  "description": "Zero-dependency, runtime-portable autonomous paid MCP JSON-RPC 2.0 client wallet: x402 v1/v2 payment negotiation, async-mutex session budget enforcement, receipt history, plus an offline CLI.",
+  "type": "module",
+  "main": "./built/index.js",
+  "types": "./built/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./built/index.d.ts",
+      "import": "./built/index.js",
+      "default": "./built/index.js"
+    }
+  },
+  "bin": {
+    "x402-mcp-client": "./bin/x402-mcp-client.js"
+  },
+  "files": [
+    "bin",
+    "built",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --strict --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "scan:secrets": "node scripts/secret-scan.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "keywords": [
+    "x402",
+    "mcp",
+    "client",
+    "wallet",
+    "agents",
+    "usdc",
+    "base",
+    "cloudflare-workers"
+  ],
+  "sideEffects": false
+}
